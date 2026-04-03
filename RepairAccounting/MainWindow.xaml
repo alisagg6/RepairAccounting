@@ -1,0 +1,50 @@
+﻿<Window x:Class="RepairAccounting.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Система учёта заявок на ремонт" Height="700" Width="1000"
+        WindowStartupLocation="CenterScreen" Background="#F5F5F5">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#2196F3" Padding="10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="🔧 RepairAccounting - Учёт заявок на ремонт" 
+                           FontSize="18" FontWeight="Bold" Foreground="White"/>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <TextBlock x:Name="lblUser" Foreground="White" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                    <Button x:Name="btnLogout" Content="Выход" Background="#FF5722" Foreground="White"
+                            Padding="10,5" BorderThickness="0" Cursor="Hand" Click="BtnLogout_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <TabControl Grid.Row="1" Margin="10" Background="White" SelectionChanged="TabControl_SelectionChanged">
+            <TabItem Header="📋 Заявки">
+                <Frame x:Name="frameRequests" NavigationUIVisibility="Hidden"/>
+            </TabItem>
+            <TabItem x:Name="tabStatistics" Header="📊 Статистика" Visibility="Collapsed">
+                <Frame x:Name="frameStatistics" NavigationUIVisibility="Hidden"/>
+            </TabItem>
+            <TabItem x:Name="tabQRCode" Header="📱 Оценка качества" Visibility="Visible">
+                <Frame x:Name="frameQRCode" NavigationUIVisibility="Hidden"/>
+            </TabItem>
+        </TabControl>
+
+        <StatusBar Grid.Row="2" Background="#E0E0E0">
+            <StatusBarItem>
+                <TextBlock x:Name="lblStatus" Text="Готов к работе"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>

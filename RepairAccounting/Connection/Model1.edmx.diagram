@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="c386a203a73c42d394c35a2d6bf3acdc" Name="Diagram1">
+        <EntityTypeShape EntityType="RepairAccountingModel.Clients" Width="1.5" PointX="5.25" PointY="5.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairAccountingModel.Equipment" Width="1.5" PointX="5.25" PointY="1.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairAccountingModel.EquipmentTypes" Width="1.5" PointX="3" PointY="1.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairAccountingModel.Priorities" Width="1.5" PointX="5.25" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairAccountingModel.RepairReports" Width="1.5" PointX="12.75" PointY="6.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairAccountingModel.RepairRequests" Width="1.5" PointX="7.5" PointY="5.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairAccountingModel.RepairSpareParts" Width="1.5" PointX="18" PointY="7.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairAccountingModel.RepairSpecialists" Width="1.5" PointX="10.25" PointY="7" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairAccountingModel.RequestLogs" Width="1.5" PointX="15.5" PointY="7" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairAccountingModel.RequestStatuses" Width="1.5" PointX="5.25" PointY="17.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairAccountingModel.Roles" Width="1.5" PointX="0.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairAccountingModel.SpareParts" Width="1.5" PointX="15.75" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairAccountingModel.Specializations" Width="1.5" PointX="8" PointY="11.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairAccountingModel.sysdiagrams" Width="1.5" PointX="7.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairAccountingModel.UserActionLogs" Width="1.5" PointX="5.25" PointY="13.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="RepairAccountingModel.Users" Width="1.5" PointX="3" PointY="6.25" IsExpanded="true" />
+        <AssociationConnector Association="RepairAccountingModel.FK__Clients__UserID__55009F39" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairAccountingModel.FK__RepairReq__Clien__625A9A57" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairAccountingModel.FK__Equipment__Equip__58D1301D" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairAccountingModel.FK__RepairReq__Equip__634EBE90" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairAccountingModel.FK__RepairReq__Prior__6442E2C9" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairAccountingModel.FK__RepairRep__Creat__719CDDE7" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairAccountingModel.FK__RepairRep__Reque__70A8B9AE" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairAccountingModel.FK__RepairSpa__Repai__7755B73D" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairAccountingModel.FK__RepairReq__Assig__662B2B3B" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairAccountingModel.FK__RepairReq__Creat__671F4F74" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairAccountingModel.FK__RepairReq__Statu__65370702" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairAccountingModel.FK__RequestLo__Reque__6AEFE058" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairAccountingModel.FK__RepairSpa__Spare__7849DB76" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairAccountingModel.FK__RepairSpe__Speci__5BAD9CC8" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairAccountingModel.FK__RepairSpe__UserI__5CA1C101" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairAccountingModel.FK__RequestLo__Speci__6BE40491" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairAccountingModel.FK__RequestLo__UserI__6CD828CA" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairAccountingModel.FK__Users__RoleID__5224328E" ManuallyRouted="false" />
+        <AssociationConnector Association="RepairAccountingModel.FK__UserActio__UserI__7C1A6C5A" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

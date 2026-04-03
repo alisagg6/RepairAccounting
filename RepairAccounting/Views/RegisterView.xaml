@@ -1,0 +1,63 @@
+﻿<Window x:Class="RepairAccounting.Views.RegisterView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Регистрация" Height="650" Width="500"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        Background="#F5F5F5">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#4CAF50" Height="100">
+            <StackPanel VerticalAlignment="Center" Margin="20">
+                <TextBlock Text="📝 Регистрация" FontSize="22" FontWeight="Bold" Foreground="White"/>
+                <TextBlock Text="Создайте учётную запись" FontSize="14" Foreground="White" Opacity="0.9"/>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="30,20">
+                <TextBlock Text="Логин *" Foreground="#757575"/>
+                <TextBox x:Name="txtLogin" FontSize="14" Padding="10" Margin="0,5,0,15"/>
+
+                <TextBlock Text="Пароль *" Foreground="#757575"/>
+                <PasswordBox x:Name="txtPassword" FontSize="14" Padding="10" Margin="0,5,0,15"/>
+
+                <TextBlock Text="Подтверждение пароля *" Foreground="#757575"/>
+                <PasswordBox x:Name="txtConfirmPassword" FontSize="14" Padding="10" Margin="0,5,0,15"/>
+
+                <TextBlock Text="Email *" Foreground="#757575"/>
+                <TextBox x:Name="txtEmail" FontSize="14" Padding="10" Margin="0,5,0,15"/>
+
+                <TextBlock Text="Фамилия *" Foreground="#757575"/>
+                <TextBox x:Name="txtLastName" FontSize="14" Padding="10" Margin="0,5,0,15"/>
+
+                <TextBlock Text="Имя *" Foreground="#757575"/>
+                <TextBox x:Name="txtFirstName" FontSize="14" Padding="10" Margin="0,5,0,15"/>
+
+                <TextBlock Text="Отчество" Foreground="#757575"/>
+                <TextBox x:Name="txtMiddleName" FontSize="14" Padding="10" Margin="0,5,0,15"/>
+
+                <TextBlock Text="Телефон" Foreground="#757575"/>
+                <TextBox x:Name="txtPhone" FontSize="14" Padding="10" Margin="0,5,0,20"/>
+
+                <Button x:Name="btnRegister" Content="Зарегистрироваться" 
+                        Background="#4CAF50" Foreground="White" FontSize="14" FontWeight="Bold"
+                        Padding="20,10" BorderThickness="0" Cursor="Hand"
+                        Click="BtnRegister_Click"/>
+
+                <Button x:Name="btnBack" Content="Назад к входу" 
+                        Background="Transparent" Foreground="#2196F3" FontSize="12"
+                        BorderThickness="0" Cursor="Hand" Margin="0,10"
+                        Click="BtnBack_Click"/>
+
+                <TextBlock x:Name="txtError" Foreground="#D32F2F" FontSize="12" 
+                           TextAlignment="Center" Margin="0,10,0,0" Visibility="Collapsed"
+                           TextWrapping="Wrap"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

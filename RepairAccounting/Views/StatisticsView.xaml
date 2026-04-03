@@ -1,0 +1,201 @@
+﻿<Page x:Class="RepairAccounting.Views.StatisticsView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Статистика" Background="#F5F8FA">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="📊 Аналитика и статистика" 
+                       FontSize="24" FontWeight="Bold" Foreground="#2C3E50" 
+                       Margin="0,0,0,20" HorizontalAlignment="Center"/>
+
+            <WrapPanel Grid.Row="1" Margin="0,0,0,20" HorizontalAlignment="Center">
+
+                <Border Background="White" CornerRadius="10" Padding="15" Width="200" 
+                        Margin="10" BorderBrush="#E0E0E0" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="📋" FontSize="30" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Всего заявок" FontSize="12" Foreground="#7F8C8D" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                        <TextBlock x:Name="lblTotal" FontSize="28" FontWeight="Bold" Foreground="#3498DB" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="White" CornerRadius="10" Padding="15" Width="200" 
+                        Margin="10" BorderBrush="#E0E0E0" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="✅" FontSize="30" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Выполнено" FontSize="12" Foreground="#7F8C8D" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                        <TextBlock x:Name="lblCompleted" FontSize="28" FontWeight="Bold" Foreground="#27AE60" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="White" CornerRadius="10" Padding="15" Width="200" 
+                        Margin="10" BorderBrush="#E0E0E0" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="⏱️" FontSize="30" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Среднее время" FontSize="12" Foreground="#7F8C8D" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                        <TextBlock x:Name="lblAvgTime" FontSize="20" FontWeight="Bold" Foreground="#E67E22" HorizontalAlignment="Center" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="White" CornerRadius="10" Padding="15" Width="200" 
+                        Margin="10" BorderBrush="#E0E0E0" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="🔄" FontSize="30" HorizontalAlignment="Center"/>
+                        <TextBlock Text="В работе" FontSize="12" Foreground="#7F8C8D" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                        <TextBlock x:Name="lblInProgress" FontSize="28" FontWeight="Bold" Foreground="#F39C12" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </WrapPanel>
+
+            <Border Grid.Row="2" Background="White" CornerRadius="10" Padding="15" Margin="0,0,0,20"
+                    BorderBrush="#E0E0E0" BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="📊 Распределение по статусам" FontSize="16" FontWeight="Bold" 
+                               Foreground="#2C3E50" Margin="0,0,0,15"/>
+                    <DataGrid x:Name="dgStatusStats" AutoGenerateColumns="False" 
+                              IsReadOnly="True" HeadersVisibility="Column"
+                              BorderThickness="0" RowHeight="35"
+                              AlternatingRowBackground="#F9F9F9">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Статус" Binding="{Binding StatusName}" Width="*">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                        <Setter Property="Margin" Value="10,0,0,0"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Количество" Binding="{Binding Count}" Width="120">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="HorizontalAlignment" Value="Center"/>
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Процент" Binding="{Binding PercentageText}" Width="120">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="HorizontalAlignment" Value="Center"/>
+                                        <Setter Property="Foreground" Value="#3498DB"/>
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="3" Background="White" CornerRadius="10" Padding="15" Margin="0,0,0,20"
+                    BorderBrush="#E0E0E0" BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="⚠️ Распределение по приоритетам" FontSize="16" FontWeight="Bold" 
+                               Foreground="#2C3E50" Margin="0,0,0,15"/>
+                    <DataGrid x:Name="dgPriorityStats" AutoGenerateColumns="False" 
+                              IsReadOnly="True" HeadersVisibility="Column"
+                              BorderThickness="0" RowHeight="35"
+                              AlternatingRowBackground="#F9F9F9">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Приоритет" Binding="{Binding PriorityName}" Width="*">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                        <Setter Property="Margin" Value="10,0,0,0"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Количество" Binding="{Binding Count}" Width="120">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="HorizontalAlignment" Value="Center"/>
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Процент" Binding="{Binding PercentageText}" Width="120">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="HorizontalAlignment" Value="Center"/>
+                                        <Setter Property="Foreground" Value="#E67E22"/>
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="4" Background="White" CornerRadius="10" Padding="15" Margin="0,0,0,20"
+                    BorderBrush="#E0E0E0" BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="🏆 Лучшие специалисты" FontSize="16" FontWeight="Bold" 
+                               Foreground="#2C3E50" Margin="0,0,0,15"/>
+                    <DataGrid x:Name="dgTopSpecialists" AutoGenerateColumns="False" 
+                              IsReadOnly="True" HeadersVisibility="Column"
+                              BorderThickness="0" RowHeight="40"
+                              AlternatingRowBackground="#F9F9F9">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Специалист" Binding="{Binding SpecialistName}" Width="*">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                        <Setter Property="Margin" Value="10,0,0,0"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Выполнено" Binding="{Binding CompletedCount}" Width="120">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="HorizontalAlignment" Value="Center"/>
+                                        <Setter Property="Foreground" Value="#27AE60"/>
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Среднее время" Binding="{Binding AvgTime}" Width="150">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="HorizontalAlignment" Value="Center"/>
+                                        <Setter Property="Foreground" Value="#E67E22"/>
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="5" Background="White" CornerRadius="10" Padding="15" 
+                    BorderBrush="#E0E0E0" BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="📝 Последние заявки" FontSize="16" FontWeight="Bold" 
+                               Foreground="#2C3E50" Margin="0,0,0,15"/>
+                    <DataGrid x:Name="dgRecentRequests" AutoGenerateColumns="False" 
+                              IsReadOnly="True" HeadersVisibility="Column"
+                              BorderThickness="0" RowHeight="35"
+                              AlternatingRowBackground="#F9F9F9" MaxHeight="200">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Номер" Binding="{Binding RequestNumber}" Width="100"/>
+                            <DataGridTextColumn Header="Клиент" Binding="{Binding ClientName}" Width="150"/>
+                            <DataGridTextColumn Header="Статус" Binding="{Binding StatusName}" Width="100"/>
+                            <DataGridTextColumn Header="Дата" Binding="{Binding CreatedAt}" Width="120"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</Page>
